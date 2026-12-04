@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content model demonstrator: Eutrophication brief (LEMLA Solutions, illustrative)</title>
+<style>
+  :root { --navy:#0b2a5b; --blue:#1f5fbf; --cyan:#2aa7d8; --teal:#2bb3a0; --gold:#f0b400; --coral:#e8604c; --ink:#1b1b1b; --muted:#5b6672; --bg:#f6f9fc; --line:#d5dde6;
+          --c-collect:#2aa7d8; --c-transform:#7a5cc7; --c-share:#2bb3a0; --c-use:#f0a030; --c-action:#e8604c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans", Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1060px; margin:0 auto; padding: 16px; }
+  .banner { font-size:.8rem; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px 10px; margin-bottom:12px; }
+  header.top { display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap; }
+  header.top h1 { margin:0; color:var(--navy); font-size:1.7rem; }
+  .l1 { background:#fff6cc; border-left:6px solid var(--gold); padding:10px 12px; font-weight:700; margin:10px 0; border-radius:0 8px 8px 0; }
+  .time { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+  .time span.lbl { font-size:.85rem; color:var(--muted); margin-right:4px; }
+  .chip { border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:16px; padding:4px 12px; cursor:pointer; font-weight:600; font-size:.85rem; }
+  .chip[aria-pressed="true"] { background:var(--navy); color:#fff; }
+  .hero { width:300px; height:150px; border-radius:10px; background:linear-gradient(135deg,#bfe3f7,#2b8fc6 60%,#174f9a); display:flex; align-items:flex-end; padding:10px; color:#fff; font-size:.8rem; }
+  section.block { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:14px 0; }
+  section.block > h2 { margin:0 0 8px; font-size:1.05rem; color:var(--navy); text-transform:uppercase; letter-spacing:.04em; }
+  .questions { display:flex; flex-wrap:wrap; gap:8px; }
+  .questions button { border:1px solid var(--teal); background:#fff; color:var(--navy); border-radius:18px; padding:6px 12px; cursor:pointer; font-size:.9rem; text-align:left; }
+  .questions button:hover { background:#e8f7f4; }
+  .cols { display:grid; grid-template-columns: 1fr 300px; gap:16px; }
+  @media (max-width: 760px) { .cols { grid-template-columns:1fr; } .hero { width:100%; } }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  .tabs button { flex:1; min-width:120px; border:2px solid var(--line); background:#fff; border-radius:8px; padding:10px 6px; cursor:pointer; font-weight:700; color:var(--navy); }
+  .tabs button small { display:block; font-weight:400; color:var(--muted); font-size:.75rem; }
+  .tabs button[aria-selected="true"] { color:#fff; border-color:transparent; }
+  .tabs button[aria-selected="true"] small { color:#fff; opacity:.9; }
+  .tabs button[data-c="collect"][aria-selected="true"] { background:var(--c-collect); }
+  .tabs button[data-c="transform"][aria-selected="true"] { background:var(--c-transform); }
+  .tabs button[data-c="share"][aria-selected="true"] { background:var(--c-share); }
+  .tabs button[data-c="use"][aria-selected="true"] { background:var(--c-use); }
+  .tabs button[data-c="action"][aria-selected="true"] { background:var(--c-action); }
+  .panel h3 { margin:14px 0 6px; color:var(--navy); }
+  .lvl { font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); display:block; margin-bottom:2px; }
+  .l2 p { margin:6px 0; }
+  .l3 { border:1px dashed var(--blue); border-radius:8px; padding:10px 12px; background:#f3f7fd; margin-top:10px; }
+  .l3 summary { cursor:pointer; font-weight:700; color:var(--blue); }
+  .l3 p { margin:6px 0; font-size:.95rem; }
+  .refs { font-size:.85rem; color:var(--muted); }
+  .card { border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin:8px 0; background:#fff; font-size:.9rem; }
+  .card b { color:var(--navy); }
+  .num { background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin:8px 0; }
+  .num strong { font-size:1.3rem; color:var(--navy); display:block; }
+  .num span { font-size:.85rem; color:var(--muted); }
+  .fig { background:linear-gradient(135deg,#dff1fb,#9ee06a); border-radius:8px; height:140px; display:flex; align-items:flex-end; padding:8px; font-size:.8rem; color:var(--navy); }
+  .hidden { display:none !important; }
+  footer { font-size:.8rem; color:var(--muted); padding:10px 0 30px; }
+  .pill { display:inline-block; background:#eef2f6; border-radius:10px; padding:1px 8px; font-size:.75rem; color:var(--muted); margin-left:6px; }
+  iframe { width:100%; height:560px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  .eu { display:flex; align-items:center; gap:10px; }
+  .eu .flag { width:42px; height:28px; background:#003399; border:1px solid #ccc; display:grid; place-items:center; color:#fc0; font-size:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">Content model demonstrator, LEMLA Solutions LLC, tender 26546-EU4OO-PLATFORM DVLPMT Lot 2. Demonstrates the three levels, the five value chain components and the pathways without profile selection on the Eutrophication brief. Texts are illustrative samples drawn from the 2023 Ocean Brief; the visual design and navigation of the platform belong to Lot 1. English only in this demonstrator; French is part of the delivery.</div>
+
+  <header class="top">
+    <div style="flex:1; min-width:280px">
+      <span class="lvl">Ocean Brief</span>
+      <h1>Eutrophication: when the sea gets too much to eat</h1>
+      <div class="l1">Too many nutrients make algae bloom. Satellites and coastal stations watch it every day, so that people can act before the damage is done.</div>
+      <div class="time"><span class="lbl">How much time do you have?</span>
+        <button class="chip" data-depth="1" aria-pressed="false">30 seconds</button>
+        <button class="chip" data-depth="2" aria-pressed="true">5 minutes</button>
+        <button class="chip" data-depth="3" aria-pressed="false">15 minutes and more</button>
+      </div>
+      <p id="teaser" style="margin:6px 0; color:var(--muted)">Marine eutrophication is the excess of nitrogen and phosphorus reaching coastal waters from farms, cities and industry. It makes phytoplankton and seaweed grow fast, starves the water of oxygen, and can produce toxic blooms. This brief follows the Earth Observation value chain from the satellites and stations that see it, to the European services that share the data and the policies that act on it.</p>
+    </div>
+    <div class="hero">Hero illustration (to be produced)</div>
+  </header>
+
+  <section class="block">
+    <h2>What do you want to know? <span class="pill">entry questions, no profile selection</span></h2>
+    <div class="questions" id="questions"></div>
+  </section>
+
+  <section class="block">
+    <h2>The challenge <span class="pill">why it matters</span></h2>
+    <div class="cols">
+      <div>
+        <div class="l1 lv1">Nutrients from land feed blooms at sea; the bill is paid by fishers, bathers, coastal towns and the ecosystem itself.</div>
+        <div class="l2 lv2">
+          <span class="lvl">Explainer</span>
+          <p>Marine eutrophication is the excessive input of nutrients, mainly nitrogen and phosphorus, into coastal waters. Phosphorus comes with detergents, fertilisers and industrial runoff; nitrogen with fertilisers, aquaculture and industry. Natural eutrophication takes thousands of years; the human driven kind unfolds in hours to a year.</p>
+          <p>The result is a rapid growth of phytoplankton and seaweed. Some blooms are harmful: they produce toxins that are hazardous to people and marine life. When the extra biomass decays it consumes oxygen, and low oxygen waters kill fish and shellfish and push species away. The impacts reach nine groups, environmental and socio economic, shown in the infographic.</p>
+        </div>
+        <details class="l3 lv3"><summary>Go further: the legal definition and the eight MSFD criteria</summary>
+          <p>About fifty years ago European law made eutrophication a criterion of good ecological status of water bodies, and the regional conventions turned concern into programmes: OSPAR for the Northeast Atlantic (1972), HELCOM for the Baltic (1974), MEDPOL under the Barcelona Convention (1975), BSIMAP for the Black Sea (1992). The Marine Strategy Framework Directive assesses eutrophication through eight criteria: nutrients, chlorophyll a, occurrence of toxic algae, transparency, dissolved oxygen, abundance of opportunistic macroalgae, macrophyte communities in benthic habitats and benthic macrofauna.</p>
+          <p class="refs">Source: 2023 brief, pp. 1 to 2. Impact and economic figures to be added from the literature in D2.</p>
+        </details>
+        <p style="margin-top:12px"><b>Impact infographic</b> (interactive, reference prototype EUT-INT-01):</p>
+        <iframe src="../eutrophication-impact/index.html" title="Eutrophication: who pays? interactive infographic" loading="lazy"></iframe>
+      </div>
+      <aside>
+        <h3 style="margin:0 0 6px; color:var(--navy)">Numbers that matter</h3>
+        <div class="num"><strong>About 50 years</strong><span>since European law made eutrophication a criterion of good ecological status</span></div>
+        <div class="num"><strong>1998</strong><span>first year of daily global ocean colour data from satellites</span></div>
+        <div class="num"><strong>300 m</strong><span>finest resolution of Sentinel 3 OLCI along the coast</span></div>
+        <div class="num"><strong>8 criteria</strong><span>used by the MSFD to assess eutrophication</span></div>
+        <div class="num"><strong>600,000+</strong><span>datasets on eutrophication variables in EMODnet Chemistry</span></div>
+        <div class="num"><strong>2 to 25 km</strong><span>resolution of Copernicus Marine models that forecast nutrients and oxygen</span></div>
+        <p class="refs">All from the 2023 brief.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="valuechain">
+    <h2>From observation to action <span class="pill">the Earth Observation value chain, same five tabs on every brief</span></h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="cols">
+      <div class="panel" id="panel"></div>
+      <aside id="side"></aside>
+    </div>
+  </section>
+
+  <section class="block" id="gaps">
+    <h2>Gaps and outlook</h2>
+    <div class="l2 lv2"><p>In situ measurement of chlorophyll a, nutrients and oxygen remains the best way to assess eutrophication, but it is costly, so many coastal countries have too little information. Satellites and models have filled much of the gap over 25 years, with free and open data. Three limits remain: chlorophyll a algorithms are less accurate in turbid coastal water; models lack resolution and reliable figures on the nutrients rivers carry to the sea; most harmful phytoplankton groups cannot yet be identified from space or modelled with confidence.</p></div>
+    <div class="l1 lv1">Satellites see the bloom; the hard part is still the river, the turbid coast and the identity of the algae.</div>
+  </section>
+
+  <div class="cols">
+    <section class="block" id="resources">
+      <h2>Related use cases and resources</h2>
+      <div class="card"><b>Copernicus Marine Service</b>, ocean colour products at 4 km, 1 km and 300 m; Ocean State Report eutrophication indicator. SHARE. Last verified: [D2].</div>
+      <div class="card"><b>EMODnet Chemistry</b>, more than 600,000 datasets on chlorophyll a, oxygen and nutrients. SHARE.</div>
+      <div class="card"><b>GEO Blue Planet</b>, Eutrophication Hub for SDG indicator 14.1.1 using chlorophyll a. USE.</div>
+      <div class="card"><b>WISE Marine</b>, Water Information System for Europe, marine assessments. ACTION.</div>
+      <div class="card"><b>Related use case</b>: Copernicus Marine Service use cases on water quality (to select in D2).</div>
+    </section>
+    <section class="block" id="capabilities">
+      <h2>European capabilities at a glance</h2>
+      <div class="card"><b>CAP-003 Sentinel 3 OLCI</b>, ocean colour, 300 m, daily. Also used in: Sargassum, Fisheries, Arctic Sea Ice.</div>
+      <div class="card"><b>CAP-004 Sentinel 2 MSI</b>, green tides and shallow seafloor, revisit 2 to 3 days.</div>
+      <div class="card"><b>CAP-010 Copernicus Marine biogeochemical models</b>, nutrients and oxygen, 2 to 25 km, forecasts of a few days.</div>
+      <div class="card"><b>CAP-021 EMODnet Chemistry</b>, in situ data infrastructure.</div>
+      <div class="card"><b>CAP-030 Marine Strategy Framework Directive</b>, 2008, eight eutrophication criteria. Also used in: Marine Litter, Biodiversity, Coastal Resilience.</div>
+    </section>
+  </div>
+
+  <footer>
+    <p><b>References</b> (excerpt): Brando V.E. et al. (2022), Copernicus Ocean State Report 6, section 3.1, Journal of Operational Oceanography 15(S1). Copernicus Marine product OCEANCOLOUR_ATL_BGC_L3_MY_009_113. EU4OceanObs (2023), Earth Observation value chain case study: Eutrophication. Full list with DOIs in the Library.</p>
+    <p>Explainer video 60 to 90 s with EN, FR and ES subtitles and the 20 to 30 s teaser would sit here. Other briefs sharing COLLECT capabilities: Sargassum, Fisheries, Arctic Sea Ice.</p>
+    <div class="eu"><div class="flag">EU</div><span>Funded by the European Union (emblem placeholder). Illustrative demonstrator, LEMLA Solutions LLC, December 2026.</span></div>
+  </footer>
+</div>
+
+<script>
+const COMPONENTS = {
+  collect: { name: "COLLECT", sub: "observing", title: "Observing eutrophication",
+    l1: "Chlorophyll makes the sea look green from space. Since 1998 satellites have watched the whole ocean for blooms every day, and coastal stations measure what satellites cannot see: nutrients and oxygen.",
+    l2: ["Two kinds of observation tell us whether a coastal sea is becoming eutrophic.",
+         "The first is measured in the water. Since the 1980s, countries such as France, Ireland and the United States have run networks of fixed stations that sample phytoplankton, chlorophyll a, dissolved oxygen, turbidity and nutrients at several depths, often with temperature, salinity and acidity. These measurements are the most reliable way to assess eutrophication, but they are expensive in people and equipment, so the networks stay close to the coast and many countries have none.",
+         "The second is measured from space. Phytoplankton use chlorophyll to photosynthesise; chlorophyll absorbs red and blue light and reflects green, and ocean colour sensors on satellites detect that green. Daily global ocean colour data has existed since 1998 (SeaWiFS, until 2010). Today OLCI on the Copernicus Sentinel 3A and 3B satellites sees the coast at 300 m; MODIS and VIIRS on US satellites complete the daily coverage, and Sentinel 2 revisits mid latitudes every two to three days to catch green tides.",
+         "Satellites give what stations cannot: every day, everywhere, free. Stations give what satellites cannot: nutrients, oxygen and the identity of most harmful algae."],
+    l3t: "Go further: observing systems, resolutions and limits",
+    l3: ["In situ networks measure phytoplankton composition, chlorophyll a, dissolved oxygen, turbidity and nutrient concentrations at fixed points and depths, usually nearshore; platforms include fixed stations, offshore buoys, ship campaigns, Argo floats, gliders and ferryboxes. Satellite ocean colour sensors provide daily chlorophyll a estimates for the global ocean since 1998. Sensors in operation at the time of the 2023 brief: OLCI on Sentinel 3A and 3B (ESA, Copernicus), about 1 km and 300 m; MODIS on Aqua and Terra (NASA), about 1.2 km, then scheduled to end in 2024 [status to re verify in D2]; VIIRS on Suomi NPP and NOAA 20 (NASA and NOAA), about 750 m. Sentinel 2 MSI resolves macroalgal mats; high and very high resolution imagery assesses macroalgae on the sea floor in shallow water.",
+         "Limits: chlorophyll a algorithms remain less accurate in optically complex and turbid coastal waters; only a few harmful phytoplankton groups can be identified from space, from phenology and bloom characteristics; river nutrient loads are poorly known."],
+    refs: "Sources: 2023 brief pp. 3 to 4; Brando et al. (2022), Copernicus Ocean State Report 6, section 3.1.",
+    fig: "Figure: OLCI chlorophyll a scene, caption, credit \"contains modified Copernicus Sentinel data, ESA\", alt text",
+    caps: ["CAP-003 Sentinel 3 OLCI", "CAP-004 Sentinel 2 MSI", "CAP-011 In situ networks (Argo, buoys, gliders, ferryboxes)"],
+    story: { who: "A water agency officer (practitioner)", what: "uses weekly satellite chlorophyll maps to decide where to send the sampling boat, and the station data to confirm oxygen levels." } },
+  transform: { name: "TRANSFORM", sub: "data to information", title: "Turning observations into information",
+    l1: "Algorithms turn the colour of the sea into chlorophyll maps, and models turn maps, winds and currents into forecasts of where a bloom goes next.",
+    l2: ["Raw satellite data are not yet information. Chlorophyll a estimation algorithms convert the light measured by the sensor into concentration maps; in situ measurements improve their calibration and validate the results.",
+         "Models take over where observations stop. Biogeochemical models simulate nutrients and dissolved oxygen through the whole water column, which satellites cannot see, and make short term predictions of a few days. Metocean models of wind and currents, combined with satellite ocean colour, can follow and anticipate harmful algal blooms.",
+         "Thanks to the Copernicus Marine Service there are global models at about 25 km and regional models for European seas at 2 to 10 km that estimate and forecast nutrients and oxygen. Local models exist at higher resolution over smaller areas, for example ASIMUTH and PRIMROSE for harmful algal blooms. The outputs are eutrophication risk indicators, status and severity maps and early warnings."],
+    l3t: "Go further: algorithms, models and their use in assessments",
+    l3: ["Detection models identify blooms from satellite chlorophyll a and bloom characteristics; predictive models combine ocean colour with wind and current fields. Copernicus Marine global (about 25 km) and regional (2 to 10 km) biogeochemical models forecast nutrient and oxygen concentrations; the Ocean State Report derives a eutrophication indicator from satellite chlorophyll a relative to the 1998 to 2017 P90 and P10 climatologies (Brando et al., 2022), flagging potential eutrophication and oligotrophication. Ocean models are not yet used for eutrophication assessments under the water directives; studies are examining their integration. Model skill in coastal zones is limited by resolution and by poorly known river nutrient loads."],
+    refs: "Sources: 2023 brief pp. 4 and 5 (Figure 6); Brando et al. (2022).",
+    fig: "Figure: North Atlantic 2021 eutrophication indicator map, Copernicus Marine product OCEANCOLOUR_ATL_BGC_L3_MY_009_113, credit Copernicus Marine Service",
+    caps: ["CAP-010 Copernicus Marine biogeochemical models", "CAP-012 Copernicus Ocean State Report indicator", "CAP-013 Harmful algal bloom models (ASIMUTH, PRIMROSE)"],
+    story: { who: "A forecaster at a regional marine service (scientist)", what: "runs the regional model each morning and checks the chlorophyll indicator before issuing the weekly bloom outlook." } },
+  share: { name: "SHARE", sub: "services and access", title: "Where the data and services are",
+    l1: "Everything is free and open: Copernicus Marine for satellite and model products, EMODnet for in situ data, GEO Blue Planet for the SDG indicator.",
+    l2: ["The EU supports services, portals and projects that give access to eutrophication data and information worldwide.",
+         "The Copernicus Marine Service provides free and open access to in situ, satellite and modelled variables such as chlorophyll a and nitrogen concentration; its Ocean Colour Thematic Assembly Centre delivers products at 4 km for the global ocean, 1 km for European seas and 300 m for coastal regions.",
+         "EMODnet Chemistry stores more than 600,000 datasets and metadata on eutrophication variables collected across Europe, including chlorophyll a, oxygen and dissolved inorganic nitrogen. WISE Marine, the Water Information System for Europe, serves marine assessments. The GEO Blue Planet Eutrophication Hub presents chlorophyll a as the indicator for SDG 14.1.1 on coastal eutrophication and explains how to estimate it.",
+         "Projects have extended these services: TELECHLOR for French waters and OSPAR region IV, S 3 EUROHAB for the English Channel, JMP EUNOSAT for the North Sea [all ended; status and successors to re verify in D2]."],
+    l3t: "Go further: products, resolutions and access conditions",
+    l3: ["Access conditions, product identifiers, resolutions and update frequencies for each service, as recorded in the resource cards of the Library (Copernicus Marine ocean colour products at 4 km, 1 km and 300 m; EMODnet Chemistry CDI metadata; WISE Marine; GEO Blue Planet hub). Ended projects (TELECHLOR 2021, S 3 EUROHAB 2022, JMP EUNOSAT 2019) are kept as references with their outputs and the service that carries them on, where one exists."],
+    refs: "Sources: 2023 brief p. 5.",
+    fig: "Figure: map of the Copernicus Marine ocean colour coverage with the three resolutions, credit Copernicus Marine Service",
+    caps: ["CAP-020 Copernicus Marine Service", "CAP-021 EMODnet Chemistry", "CAP-022 GEO Blue Planet Eutrophication Hub", "CAP-023 WISE Marine"],
+    story: { who: "An aquaculture manager (practitioner)", what: "subscribes to the 300 m coastal chlorophyll product and checks it before harvesting." } },
+  use: { name: "USE", sub: "who decides what", title: "Who uses it and for which decisions",
+    l1: "Authorities use daily monitoring and early warnings to close a beach, reroute a harvest or plan a clean up before the bloom hits.",
+    l2: ["Eutrophication information serves decisions in several sectors. Public and local authorities and policy makers under the Water Framework and Marine Strategy Framework Directives use daily monitoring and early warnings of harmful algal blooms, and indicators to assess whether good ecological status is being reached.",
+         "Coastal communities and industries, fisheries, aquaculture, tourism, underwater operations, use forecasts for risk prevention and mitigation: beach closures and recreational guidance, planning of macroalgae clean up operations, protection of cultivated and fished species. Environmental organisations and NGOs use the same information to monitor implementation and assess the effectiveness of directives.",
+         "The benefits listed by the 2023 brief: fewer ecological and socio economic impacts through early warning, better informed mitigation plans and resilience, and less disruption of coastal activities through more efficient clean up."],
+    l3t: "Go further: users, decision points and benefits",
+    l3: ["Targets: public and local authorities; policy makers (WFD, MSFD); coastal communities; industries (fisheries, aquaculture, tourism, underwater operations); environmental organisations and NGOs. Decision points: daily monitoring and early warning of eutrophication risks and harmful algal blooms; informing mitigation plans and planning of macroalgae clean up; monitoring implementation and assessing the effectiveness of directives. Benefits: reduced ecological and socio economic impacts, improved resilience, reduced disruption of coastal activities (2023 brief, Figures 4 and 6)."],
+    refs: "Sources: 2023 brief pp. 4 to 5 (Figures 4 and 6).",
+    fig: "Figure: decision timeline from warning to action, redrawn from Figure 4 of the 2023 brief",
+    caps: ["CAP-020 Copernicus Marine Service", "CAP-022 GEO Blue Planet Eutrophication Hub"],
+    story: { who: "A municipal environment officer (policy officer)", what: "receives the bloom warning, closes the bathing area and schedules the algae removal for the day the forecast shows the stranding." } },
+  action: { name: "ACTION", sub: "policies and measures", title: "The policies and measures it informs",
+    l1: "Fifty years of European law, from OSPAR to the Marine Strategy Framework Directive, turn observations into obligations: reduce the nutrients at source and prove the sea is recovering.",
+    l2: ["Eutrophication has been a legal criterion of good ecological status in Europe for about fifty years. Regional conventions carry the programmes: OSPAR for the Northeast Atlantic (1972), HELCOM for the Baltic (1974), MEDPOL under the Barcelona Convention for the Mediterranean (1975), BSIMAP for the Black Sea (1992).",
+         "They led to legislation on the sources, the Urban Wastewater Treatment Directive and the Nitrates Directive, and to comprehensive frameworks: the Water Framework Directive (2000) for all surface and ground waters and the Marine Strategy Framework Directive (2008) out to 200 nautical miles. National authorities implement policy to reduce nutrient sources: fertiliser, industrial discharge and other runoff.",
+         "Criteria differ between policies. The MSFD assesses eutrophication on eight criteria, from nutrients and chlorophyll a to dissolved oxygen, opportunistic macroalgae and benthic fauna; Earth Observation feeds several of them, and the indicators from satellites and models are used to report on the directives."],
+    l3t: "Go further: instruments, criteria and the role of observations",
+    l3: ["Instruments: OSPAR (1972), HELCOM (1974), MEDPOL and the Barcelona Convention (1975), BSIMAP (1992), Urban Wastewater Treatment Directive, Nitrates Directive, WFD (2000), MSFD (2008). MSFD criteria: nutrients, chlorophyll a, occurrence of toxic algae, transparency, dissolved oxygen, abundance of opportunistic macroalgae, macrophyte communities in benthic habitats, benthic macrofauna. Satellite chlorophyll a supports assessments in OSPAR regions through the JMP EUNOSAT and TELECHLOR methods; ocean models are not yet used in directive assessments."],
+    refs: "Sources: 2023 brief p. 2 and p. 5.",
+    fig: "Figure: timeline of European instruments, 1972 to 2008, drawn by the team",
+    caps: ["CAP-030 Marine Strategy Framework Directive", "CAP-031 Water Framework Directive", "CAP-032 Regional conventions (OSPAR, HELCOM, Barcelona, Bucharest)"],
+    story: { who: "A policy officer at a regional convention", what: "uses the satellite based eutrophication indicator to report the status of the region and argue for stricter nutrient targets." } }
+};
+const QUESTIONS = [
+  { q: "Why does the sea turn green, and is it dangerous?", target: "challenge", depth: 1 },
+  { q: "Which service can warn me of a bloom near my farm or beach?", target: "share", depth: 2 },
+  { q: "How is chlorophyll measured from space, and how reliable is it?", target: "collect", depth: 3 },
+  { q: "What does European law require on eutrophication?", target: "action", depth: 2 },
+  { q: "Where do I download chlorophyll and nutrient data for my region?", target: "share", depth: 2 },
+  { q: "How are blooms forecast a few days ahead?", target: "transform", depth: 2 },
+  { q: "Who decides to close a beach, and on what basis?", target: "use", depth: 2 },
+  { q: "What is still missing to forecast harmful blooms?", target: "gaps", depth: 2 },
+];
+let depth = 2, current = "collect";
+const $ = id => document.getElementById(id);
+function setDepth(d) {
+  depth = d;
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.depth === d)));
+  document.querySelectorAll('.lv2').forEach(e => e.classList.toggle('hidden', d < 2));
+  document.querySelectorAll('.lv3').forEach(e => e.classList.toggle('hidden', d < 3));
+  document.querySelectorAll('details.l3').forEach(e => { e.open = d >= 3; });
+}
+function renderTabs() {
+  const t = $('tabs'); t.innerHTML = '';
+  Object.keys(COMPONENTS).forEach(k => {
+    const b = document.createElement('button'); b.setAttribute('role', 'tab'); b.dataset.c = k; b.setAttribute('aria-selected', String(k === current));
+    b.innerHTML = COMPONENTS[k].name + '<small>' + COMPONENTS[k].sub + '</small>'; b.onclick = () => { current = k; renderTabs(); renderPanel(); }; t.appendChild(b);
+  });
+}
+function renderPanel() {
+  const c = COMPONENTS[current];
+  $('panel').innerHTML = '<h3>' + c.name + ': ' + c.title + '</h3>' +
+    '<span class="lvl">Key message, 30 seconds</span><div class="l1">' + c.l1 + '</div>' +
+    '<div class="l2 lv2"><span class="lvl">Explainer, 3 to 5 minutes</span>' + c.l2.map(p => '<p>' + p + '</p>').join('') + '</div>' +
+    '<details class="l3 lv3"><summary>' + c.l3t + ' (10 to 20 minutes)</summary>' + c.l3.map(p => '<p>' + p + '</p>').join('') + '<p class="refs">' + c.refs + '</p></details>';
+  $('side').innerHTML = '<div class="fig">' + c.fig + '</div>' +
+    '<h3 style="margin:12px 0 4px; color:var(--navy)">Capabilities used here</h3>' + c.caps.map(x => '<div class="card">' + x + '</div>').join('') +
+    '<h3 style="margin:12px 0 4px; color:var(--navy)">User story</h3><div class="card"><b>' + c.story.who + '</b> ' + c.story.what + '</div>';
+  setDepth(depth);
+}
+function renderQuestions() {
+  const q = $('questions'); q.innerHTML = '';
+  QUESTIONS.forEach(x => { const b = document.createElement('button'); b.textContent = x.q; b.onclick = () => go(x); q.appendChild(b); });
+}
+function go(x) {
+  setDepth(x.depth);
+  if (COMPONENTS[x.target]) { current = x.target; renderTabs(); renderPanel(); document.getElementById('valuechain').scrollIntoView({ behavior: 'smooth' }); }
+  else { const map = { challenge: document.querySelectorAll('section.block')[1], gaps: $('gaps') }; (map[x.target] || document.body).scrollIntoView({ behavior: 'smooth' }); }
+}
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => setDepth(+c.dataset.depth));
+renderQuestions(); renderTabs(); renderPanel();
+</script>
+</body>
+</html>

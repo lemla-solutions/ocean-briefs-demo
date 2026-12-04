@@ -1,0 +1,33 @@
+{
+  "title": { "en": "Eutrophication: who pays?", "fr": "Eutrophisation : qui en paie le prix ?" },
+  "message": {
+    "en": "A bloom is not only a green sea: it is lost fish, closed beaches, sick people and empty nets.",
+    "fr": "Une efflorescence, ce n'est pas seulement une mer verte : ce sont des poissons perdus, des plages fermées, des malades et des filets vides."
+  },
+  "source": "Source: EU4OceanObs, Earth Observation value chain case study, Eutrophication, August 2023, Figure 2. Illustration: LEMLA Solutions (illustrative prototype).",
+  "groups": { "env": { "en": "Environmental impacts", "fr": "Impacts environnementaux" }, "soc": { "en": "Socio-economic impacts", "fr": "Impacts socio-économiques" } },
+  "cards": [
+    { "id": "ecosystems", "group": "env", "x": 130, "y": 385, "title": { "en": "Marine coastal ecosystems", "fr": "Écosystèmes côtiers" },
+      "text": { "en": "Severe oxygen depletion (hypoxic and anoxic events), toxic harmful blooms, excessive plant growth, changes in the depth of macroalgae and seagrasses, altered biogeochemical cycles.",
+                "fr": "Manque sévère d'oxygène (hypoxie, anoxie), efflorescences toxiques, production végétale excessive, déplacement en profondeur des macroalgues et herbiers, cycles biogéochimiques perturbés." } },
+    { "id": "marinelife", "group": "env", "x": 330, "y": 350, "title": { "en": "Marine life", "fr": "Vie marine" },
+      "text": { "en": "Mortality of marine species and loss of essential fish habitats in low oxygen waters, species migration, loss of marine biodiversity.",
+                "fr": "Mortalité d'espèces marines et perte d'habitats essentiels dans les eaux pauvres en oxygène, migrations d'espèces, perte de biodiversité marine." } },
+    { "id": "water", "group": "env", "x": 470, "y": 290, "title": { "en": "Water quality", "fr": "Qualité de l'eau" },
+      "text": { "en": "Reduced water clarity and quality.", "fr": "Eau moins claire, qualité dégradée." } },
+    { "id": "shorelines", "group": "env", "x": 600, "y": 215, "title": { "en": "Shorelines and beaches", "fr": "Littoral et plages" },
+      "text": { "en": "Abnormal stranding of large densities of algae.", "fr": "Échouages anormaux de grandes quantités d'algues." } },
+    { "id": "health", "group": "soc", "x": 720, "y": 150, "title": { "en": "Public health", "fr": "Santé publique" },
+      "text": { "en": "Release of toxic gas, respiratory problems, food poisoning.", "fr": "Gaz toxiques, troubles respiratoires, intoxications alimentaires." },
+      "number": { "en": "8 criteria: the Marine Strategy Framework Directive assesses eutrophication from nutrients and chlorophyll a to oxygen.", "fr": "8 critères : la directive cadre Stratégie pour le milieu marin évalue l'eutrophisation des nutriments et de la chlorophylle a jusqu'à l'oxygène." } },
+    { "id": "living", "group": "soc", "x": 840, "y": 190, "title": { "en": "Coastal living", "fr": "Vivre sur la côte" },
+      "text": { "en": "Poor air quality, health impacts, foul odours.", "fr": "Air dégradé, effets sur la santé, mauvaises odeurs." } },
+    { "id": "tourism", "group": "soc", "x": 680, "y": 330, "title": { "en": "Tourism", "fr": "Tourisme" },
+      "text": { "en": "Landscape degradation of beaches and bathing water, unpleasant odours, reduced recreational and tourism activities.", "fr": "Plages et eaux de baignade dégradées, odeurs désagréables, activités de loisir et de tourisme réduites." } },
+    { "id": "fisheries", "group": "soc", "x": 215, "y": 300, "title": { "en": "Fisheries and aquaculture", "fr": "Pêche et aquaculture" },
+      "text": { "en": "Reduced fish stocks, mass mortality of cultivated and fished species.", "fr": "Stocks de poissons réduits, mortalités massives des espèces élevées et pêchées." } },
+    { "id": "underwater", "group": "soc", "x": 420, "y": 420, "title": { "en": "Underwater operations", "fr": "Opérations sous-marines" },
+      "text": { "en": "Disrupted underwater activities (navy, communication, commercial diving) due to poorer visibility and higher turbidity.", "fr": "Activités sous-marines perturbées (marine, télécommunications, plongée professionnelle) par la visibilité réduite et la turbidité." } }
+  ],
+  "next": { "en": "See how Europe watches for it", "fr": "Voir comment l'Europe la surveille", "href": "#collect" }
+}
